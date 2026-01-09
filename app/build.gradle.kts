@@ -8,7 +8,11 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    java
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
+
+import org.gradle.api.tasks.JavaExec
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -18,11 +22,7 @@ repositories {
 dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation(libs.junit.jupiter)
-
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-
-    // This dependency is used by the application.
-    implementation(libs.guava)
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -32,12 +32,21 @@ java {
     }
 }
 
+javafx {
+    version = "17"
+    modules("javafx.controls", "javafx.graphics")
+}
+
 application {
     // Define the main class for the application.
-    mainClass = "org.example.App"
+    mainClass = "com.flappybird.App"
 }
 
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+}
+
+tasks.named<JavaExec>("run") {
+    notCompatibleWithConfigurationCache("OpenJFX run task uses project extensions at execution time.")
 }
