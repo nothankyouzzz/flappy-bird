@@ -9,7 +9,10 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         Renderer renderer = new Renderer();
-        GameView gameView = new GameView(renderer);
+        World world = new World();
+        GameEngine engine = new GameEngine(world);
+        InputController inputController = new InputController(engine);
+        GameView gameView = new GameView(renderer, engine, inputController);
 
         Group root = new Group(gameView);
         Scene scene = new Scene(root, GameConfig.WIDTH, GameConfig.HEIGHT);
@@ -18,6 +21,8 @@ public class App extends Application {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
+        gameView.requestFocus();
+        gameView.start();
     }
 
     public static void main(String[] args) {

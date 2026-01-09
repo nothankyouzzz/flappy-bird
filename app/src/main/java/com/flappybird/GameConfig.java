@@ -4,6 +4,13 @@ public final class GameConfig {
     public static final int WIDTH = 480;
     public static final int HEIGHT = 640;
     public static final String TITLE = "Flappy Bird";
+    public static final double GRAVITY = 1600.0;
+    public static final double JUMP_STRENGTH = 500.0;
+    public static final double MAX_DT = 1.0 / 30.0;
+    public static final double BIRD_WIDTH = 34.0;
+    public static final double BIRD_HEIGHT = 24.0;
+    public static final double BIRD_START_X = WIDTH * 0.25;
+    public static final double BIRD_START_Y = HEIGHT * 0.5;
 
     private GameConfig() {
     }
