@@ -32,4 +32,16 @@ class WorldTest {
         assertEquals(GameConfig.BIRD_START_Y, world.getBird().getY(), 1e-6);
         assertEquals(0.0, world.getBird().getVelocityY(), 1e-6);
     }
+
+    @Test
+    void updatePipesRemovesOffscreenPairs() {
+        World world = new World();
+        world.addPipe(new PipePair(-71.0, 120.0, 160.0, 70.0));
+        world.addPipe(new PipePair(100.0, 120.0, 160.0, 70.0));
+
+        world.updatePipes(0.0);
+
+        assertEquals(1, world.getPipes().size());
+        assertEquals(100.0, world.getPipes().get(0).getX(), 1e-6);
+    }
 }
