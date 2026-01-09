@@ -61,6 +61,6 @@ public class GameView extends Canvas {
     }
 
     private void render() {
-        renderer.render(engine.getWorld(), graphicsContext);
+        renderer.render(engine.getWorld(), engine.getState(), graphicsContext);
     }
 }

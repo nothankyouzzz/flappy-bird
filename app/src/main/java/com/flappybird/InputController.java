@@ -29,6 +29,9 @@ public class InputController {
         if (code == KeyCode.SPACE || code == KeyCode.UP || code == KeyCode.W) {
             return Command.JUMP;
         }
+        if (code == KeyCode.R) {
+            return Command.RESTART;
+        }
         return null;
     }
 }

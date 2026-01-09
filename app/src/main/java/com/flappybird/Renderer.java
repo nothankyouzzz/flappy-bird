@@ -2,14 +2,18 @@ package com.flappybird;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
 
 public class Renderer {
-    public void render(World world, GraphicsContext graphicsContext) {
+    public void render(World world, GameState state, GraphicsContext graphicsContext) {
         renderBackground(graphicsContext);
         renderBackgroundLayer(world.getBackgroundOffsetX(), graphicsContext);
         renderPipes(world, graphicsContext);
         renderBird(world.getBird(), graphicsContext);
         renderGround(world.getGroundOffsetX(), graphicsContext);
+        renderOverlay(state, graphicsContext);
     }
 
     private void renderBackground(GraphicsContext graphicsContext) {
@@ -101,5 +105,23 @@ public class Renderer {
             x += tileWidth;
             toggle = !toggle;
         }
+    }
+
+    private void renderOverlay(GameState state, GraphicsContext graphicsContext) {
+        if (state != GameState.GAME_OVER) {
+            return;
+        }
+        graphicsContext.setFill(Color.rgb(0, 0, 0, 0.35));
+        graphicsContext.fillRect(0, 0, GameConfig.WIDTH, GameConfig.HEIGHT);
+        graphicsContext.setFill(Color.WHITE);
+        graphicsContext.setTextAlign(TextAlignment.CENTER);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 36));
+        graphicsContext.fillText("GAME OVER", GameConfig.WIDTH / 2.0, GameConfig.HEIGHT / 2.0 - 10.0);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        graphicsContext.fillText(
+            "Press R or Click to Restart",
+            GameConfig.WIDTH / 2.0,
+            GameConfig.HEIGHT / 2.0 + 22.0
+        );
     }
 }

@@ -3,6 +3,7 @@ package com.flappybird;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 class GameEngineTest {
     @Test
@@ -16,7 +17,7 @@ class GameEngineTest {
     }
 
     @Test
-    void updateClampsBirdToGroundTop() {
+    void updateTriggersGameOverWhenBirdHitsGround() {
         World world = new World();
         Bird bird = world.getBird();
         bird.setY(GameConfig.HEIGHT);
@@ -28,5 +29,20 @@ class GameEngineTest {
         double expectedMaxY = GameConfig.HEIGHT - GameConfig.GROUND_HEIGHT - bird.getHeight();
         assertEquals(expectedMaxY, bird.getY(), 1e-6);
         assertEquals(0.0, bird.getVelocityY(), 1e-6);
+        assertSame(GameState.GAME_OVER, engine.getState());
+    }
+
+    @Test
+    void restartResetsWorldAndState() {
+        World world = new World();
+        GameEngine engine = new GameEngine(world);
+        world.addPipe(new PipePair(200.0, 120.0, 160.0, 70.0));
+        engine.enqueueCommand(Command.RESTART);
+
+        engine.update(0.0);
+
+        assertSame(GameState.RUNNING, engine.getState());
+        assertEquals(0, world.getPipes().size());
+        assertEquals(GameConfig.BIRD_START_Y, world.getBird().getY(), 1e-6);
     }
 }

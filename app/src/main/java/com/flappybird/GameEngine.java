@@ -7,12 +7,14 @@ public class GameEngine {
     private final World world;
     private final Queue<Command> commandQueue;
     private final SpawnSystem spawnSystem;
+    private final CollisionSystem collisionSystem;
     private GameState state;
 
     public GameEngine(World world) {
         this.world = world;
         this.commandQueue = new ArrayDeque<>();
         this.spawnSystem = new SpawnSystem();
+        this.collisionSystem = new CollisionSystem();
         this.state = GameState.RUNNING;
     }
 
@@ -23,8 +25,8 @@ public class GameEngine {
     }
 
     public void update(double dt) {
-        consumeCommands();
-        if (state != GameState.RUNNING) {
+        boolean restarted = consumeCommands();
+        if (restarted || state != GameState.RUNNING) {
             return;
         }
         double clampedDt = Math.min(dt, GameConfig.MAX_DT);
@@ -32,7 +34,10 @@ public class GameEngine {
         world.advanceScrolling(clampedDt);
         spawnSystem.update(clampedDt, world);
         world.updatePipes(clampedDt);
-        keepBirdInBounds();
+        if (collisionSystem.checkCollision(world)) {
+            state = GameState.GAME_OVER;
+            clampBirdToBounds();
+        }
     }
 
     public World getWorld() {
@@ -43,16 +48,27 @@ public class GameEngine {
         return state;
     }
 
-    private void consumeCommands() {
+    private boolean consumeCommands() {
+        boolean restarted = false;
         while (!commandQueue.isEmpty()) {
             Command command = commandQueue.poll();
-            if (command == Command.JUMP && state == GameState.RUNNING) {
+            if (command == Command.RESTART || (command == Command.JUMP && state == GameState.GAME_OVER)) {
+                restartGame();
+                restarted = true;
+            } else if (command == Command.JUMP && state == GameState.RUNNING) {
                 world.getBird().jump();
             }
         }
+        return restarted;
     }
 
-    private void keepBirdInBounds() {
+    private void restartGame() {
+        world.reset();
+        spawnSystem.reset();
+        state = GameState.RUNNING;
+    }
+
+    private void clampBirdToBounds() {
         Bird bird = world.getBird();
         double minY = 0.0;
         double maxY = GameConfig.HEIGHT - GameConfig.GROUND_HEIGHT - bird.getHeight();

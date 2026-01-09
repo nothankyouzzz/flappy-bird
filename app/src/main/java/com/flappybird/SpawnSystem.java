@@ -22,6 +22,10 @@ public class SpawnSystem {
         }
     }
 
+    public void reset() {
+        timer = 0.0;
+    }
+
     private void spawnPipe(World world) {
         double groundY = GameConfig.HEIGHT - GameConfig.GROUND_HEIGHT;
         double gapHeight = GameConfig.PIPE_GAP;
