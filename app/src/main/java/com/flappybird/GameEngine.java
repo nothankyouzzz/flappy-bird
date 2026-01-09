@@ -27,6 +27,7 @@ public class GameEngine {
         }
         double clampedDt = Math.min(dt, GameConfig.MAX_DT);
         world.getBird().update(clampedDt);
+        world.advanceScrolling(clampedDt);
         keepBirdInBounds();
     }
 
@@ -50,7 +51,7 @@ public class GameEngine {
     private void keepBirdInBounds() {
         Bird bird = world.getBird();
         double minY = 0.0;
-        double maxY = GameConfig.HEIGHT - bird.getHeight();
+        double maxY = GameConfig.HEIGHT - GameConfig.GROUND_HEIGHT - bird.getHeight();
         if (bird.getY() < minY) {
             bird.setY(minY);
             bird.setVelocityY(0.0);

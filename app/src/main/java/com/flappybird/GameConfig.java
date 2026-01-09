@@ -11,6 +11,13 @@ public final class GameConfig {
     public static final double BIRD_HEIGHT = 24.0;
     public static final double BIRD_START_X = WIDTH * 0.25;
     public static final double BIRD_START_Y = HEIGHT * 0.5;
+    public static final double GROUND_HEIGHT = 96.0;
+    public static final double GROUND_SCROLL_SPEED = 180.0;
+    public static final double GROUND_TILE_WIDTH = 48.0;
+    public static final double BACKGROUND_SCROLL_SPEED = 40.0;
+    public static final double BACKGROUND_TILE_WIDTH = 160.0;
+    public static final double BACKGROUND_LAYER_HEIGHT = 80.0;
+    public static final double BACKGROUND_LAYER_Y = 80.0;
 
     private GameConfig() {
     }
