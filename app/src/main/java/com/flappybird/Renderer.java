@@ -7,6 +7,7 @@ public class Renderer {
     public void render(World world, GraphicsContext graphicsContext) {
         renderBackground(graphicsContext);
         renderBackgroundLayer(world.getBackgroundOffsetX(), graphicsContext);
+        renderPipes(world, graphicsContext);
         renderBird(world.getBird(), graphicsContext);
         renderGround(world.getGroundOffsetX(), graphicsContext);
     }
@@ -36,6 +37,34 @@ public class Renderer {
         graphicsContext.fillOval(bird.getX(), bird.getY(), bird.getWidth(), bird.getHeight());
         graphicsContext.setStroke(Color.DARKGOLDENROD);
         graphicsContext.strokeOval(bird.getX(), bird.getY(), bird.getWidth(), bird.getHeight());
+    }
+
+    private void renderPipes(World world, GraphicsContext graphicsContext) {
+        double groundY = GameConfig.HEIGHT - GameConfig.GROUND_HEIGHT;
+        for (PipePair pipe : world.getPipes()) {
+            double x = pipe.getX();
+            double width = pipe.getWidth();
+            double gapTop = pipe.getGapTop();
+            double gapBottom = gapTop + pipe.getGapHeight();
+            drawPipeSegment(graphicsContext, x, 0.0, width, gapTop);
+            drawPipeSegment(graphicsContext, x, gapBottom, width, groundY - gapBottom);
+        }
+    }
+
+    private void drawPipeSegment(
+        GraphicsContext graphicsContext,
+        double x,
+        double y,
+        double width,
+        double height
+    ) {
+        if (height <= 0.0) {
+            return;
+        }
+        graphicsContext.setFill(Color.FORESTGREEN);
+        graphicsContext.fillRect(x, y, width, height);
+        graphicsContext.setStroke(Color.DARKGREEN);
+        graphicsContext.strokeRect(x, y, width, height);
     }
 
     private void renderGround(double offsetX, GraphicsContext graphicsContext) {

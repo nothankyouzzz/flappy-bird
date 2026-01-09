@@ -6,11 +6,13 @@ import java.util.Queue;
 public class GameEngine {
     private final World world;
     private final Queue<Command> commandQueue;
+    private final SpawnSystem spawnSystem;
     private GameState state;
 
     public GameEngine(World world) {
         this.world = world;
         this.commandQueue = new ArrayDeque<>();
+        this.spawnSystem = new SpawnSystem();
         this.state = GameState.RUNNING;
     }
 
@@ -28,6 +30,8 @@ public class GameEngine {
         double clampedDt = Math.min(dt, GameConfig.MAX_DT);
         world.getBird().update(clampedDt);
         world.advanceScrolling(clampedDt);
+        spawnSystem.update(clampedDt, world);
+        world.updatePipes(clampedDt);
         keepBirdInBounds();
     }
 

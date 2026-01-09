@@ -1,7 +1,11 @@
 package com.flappybird;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class World {
     private final Bird bird;
+    private final List<PipePair> pipes;
     private double groundOffsetX;
     private double backgroundOffsetX;
 
@@ -12,12 +16,30 @@ public class World {
             GameConfig.BIRD_WIDTH,
             GameConfig.BIRD_HEIGHT
         );
+        this.pipes = new ArrayList<>();
         this.groundOffsetX = 0.0;
         this.backgroundOffsetX = 0.0;
     }
 
     public Bird getBird() {
         return bird;
+    }
+
+    public List<PipePair> getPipes() {
+        return pipes;
+    }
+
+    public void addPipe(PipePair pipe) {
+        if (pipe != null) {
+            pipes.add(pipe);
+        }
+    }
+
+    public void updatePipes(double dt) {
+        for (PipePair pipe : pipes) {
+            pipe.update(dt);
+        }
+        pipes.removeIf(PipePair::isOffscreen);
     }
 
     public double getGroundOffsetX() {
@@ -35,6 +57,7 @@ public class World {
 
     public void reset() {
         bird.reset();
+        pipes.clear();
         groundOffsetX = 0.0;
         backgroundOffsetX = 0.0;
     }

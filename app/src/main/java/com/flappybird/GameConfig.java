@@ -18,6 +18,11 @@ public final class GameConfig {
     public static final double BACKGROUND_TILE_WIDTH = 160.0;
     public static final double BACKGROUND_LAYER_HEIGHT = 80.0;
     public static final double BACKGROUND_LAYER_Y = 80.0;
+    public static final double PIPE_WIDTH = 70.0;
+    public static final double PIPE_GAP = 160.0;
+    public static final double PIPE_SPEED = 180.0;
+    public static final double PIPE_SPAWN_INTERVAL = 1.4;
+    public static final double PIPE_MIN_HEIGHT = 60.0;
 
     private GameConfig() {
     }
