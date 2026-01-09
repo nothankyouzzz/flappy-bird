@@ -44,6 +44,7 @@ class WorldTest {
         world.addPipe(new PipePair(100.0, 120.0, 160.0, 70.0));
 
         world.updatePipes(0.0);
+        world.removeOffscreenPipes();
 
         assertEquals(1, world.getPipes().size());
         assertEquals(100.0, world.getPipes().get(0).getX(), 1e-6);

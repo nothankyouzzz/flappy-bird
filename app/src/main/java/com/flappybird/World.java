@@ -43,6 +43,9 @@ public class World {
         for (PipePair pipe : pipes) {
             pipe.update(dt);
         }
+    }
+
+    public void removeOffscreenPipes() {
         pipes.removeIf(PipePair::isOffscreen);
     }
 

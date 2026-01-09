@@ -52,6 +52,7 @@ public class GameEngine {
             return;
         }
         scoreSystem.update(world);
+        world.removeOffscreenPipes();
     }
 
     public World getWorld() {
