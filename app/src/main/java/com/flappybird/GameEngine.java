@@ -8,14 +8,25 @@ public class GameEngine {
     private final Queue<Command> commandQueue;
     private final SpawnSystem spawnSystem;
     private final CollisionSystem collisionSystem;
+    private final ScoreSystem scoreSystem;
+    private final ScoreRepository scoreRepository;
+    private int savedHighScore;
     private GameState state;
 
     public GameEngine(World world) {
+        this(world, new ScoreRepository());
+    }
+
+    public GameEngine(World world, ScoreRepository scoreRepository) {
         this.world = world;
         this.commandQueue = new ArrayDeque<>();
         this.spawnSystem = new SpawnSystem();
         this.collisionSystem = new CollisionSystem();
+        this.scoreSystem = new ScoreSystem();
+        this.scoreRepository = scoreRepository == null ? new ScoreRepository() : scoreRepository;
         this.state = GameState.RUNNING;
+        this.savedHighScore = this.scoreRepository.load();
+        this.world.setHighScore(savedHighScore);
     }
 
     public void enqueueCommand(Command command) {
@@ -37,7 +48,10 @@ public class GameEngine {
         if (collisionSystem.checkCollision(world)) {
             state = GameState.GAME_OVER;
             clampBirdToBounds();
+            persistHighScoreIfNeeded();
+            return;
         }
+        scoreSystem.update(world);
     }
 
     public World getWorld() {
@@ -66,6 +80,14 @@ public class GameEngine {
         world.reset();
         spawnSystem.reset();
         state = GameState.RUNNING;
+    }
+
+    private void persistHighScoreIfNeeded() {
+        int highScore = world.getHighScore();
+        if (highScore > savedHighScore) {
+            scoreRepository.save(highScore);
+            savedHighScore = highScore;
+        }
     }
 
     private void clampBirdToBounds() {

@@ -9,7 +9,7 @@ class GameEngineTest {
     @Test
     void updateConsumesJumpAndAppliesClampedDelta() {
         World world = new World();
-        GameEngine engine = new GameEngine(world);
+        GameEngine engine = new GameEngine(world, new InMemoryScoreRepository());
         engine.enqueueCommand(Command.JUMP);
         engine.update(1.0);
         double expectedVelocity = -GameConfig.JUMP_STRENGTH + GameConfig.GRAVITY * GameConfig.MAX_DT;
@@ -23,7 +23,7 @@ class GameEngineTest {
         bird.setY(GameConfig.HEIGHT);
         bird.setVelocityY(120.0);
 
-        GameEngine engine = new GameEngine(world);
+        GameEngine engine = new GameEngine(world, new InMemoryScoreRepository());
         engine.update(0.0);
 
         double expectedMaxY = GameConfig.HEIGHT - GameConfig.GROUND_HEIGHT - bird.getHeight();
@@ -35,7 +35,7 @@ class GameEngineTest {
     @Test
     void restartResetsWorldAndState() {
         World world = new World();
-        GameEngine engine = new GameEngine(world);
+        GameEngine engine = new GameEngine(world, new InMemoryScoreRepository());
         world.addPipe(new PipePair(200.0, 120.0, 160.0, 70.0));
         engine.enqueueCommand(Command.RESTART);
 
@@ -44,5 +44,19 @@ class GameEngineTest {
         assertSame(GameState.RUNNING, engine.getState());
         assertEquals(0, world.getPipes().size());
         assertEquals(GameConfig.BIRD_START_Y, world.getBird().getY(), 1e-6);
+    }
+
+    private static final class InMemoryScoreRepository extends ScoreRepository {
+        private int highScore;
+
+        @Override
+        public int load() {
+            return highScore;
+        }
+
+        @Override
+        public void save(int highScore) {
+            this.highScore = highScore;
+        }
     }
 }

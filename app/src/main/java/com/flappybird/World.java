@@ -8,6 +8,8 @@ public class World {
     private final List<PipePair> pipes;
     private double groundOffsetX;
     private double backgroundOffsetX;
+    private int score;
+    private int highScore;
 
     public World() {
         this.bird = new Bird(
@@ -19,6 +21,8 @@ public class World {
         this.pipes = new ArrayList<>();
         this.groundOffsetX = 0.0;
         this.backgroundOffsetX = 0.0;
+        this.score = 0;
+        this.highScore = 0;
     }
 
     public Bird getBird() {
@@ -50,6 +54,26 @@ public class World {
         return backgroundOffsetX;
     }
 
+    public int getScore() {
+        return score;
+    }
+
+    public int getHighScore() {
+        return highScore;
+    }
+
+    public void setHighScore(int highScore) {
+        int sanitized = Math.max(highScore, 0);
+        this.highScore = Math.max(sanitized, score);
+    }
+
+    public void incrementScore() {
+        score++;
+        if (score > highScore) {
+            highScore = score;
+        }
+    }
+
     public void advanceScrolling(double dt) {
         groundOffsetX = wrapOffset(groundOffsetX + GameConfig.GROUND_SCROLL_SPEED * dt, GameConfig.GROUND_TILE_WIDTH);
         backgroundOffsetX = wrapOffset(backgroundOffsetX + GameConfig.BACKGROUND_SCROLL_SPEED * dt, GameConfig.BACKGROUND_TILE_WIDTH);
@@ -60,6 +84,7 @@ public class World {
         pipes.clear();
         groundOffsetX = 0.0;
         backgroundOffsetX = 0.0;
+        score = 0;
     }
 
     private double wrapOffset(double value, double tileWidth) {

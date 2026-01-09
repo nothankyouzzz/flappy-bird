@@ -24,6 +24,8 @@ class WorldTest {
         world.advanceScrolling(1.0);
         world.getBird().jump();
         world.getBird().update(0.1);
+        world.setHighScore(5);
+        world.incrementScore();
 
         world.reset();
 
@@ -31,6 +33,8 @@ class WorldTest {
         assertEquals(0.0, world.getBackgroundOffsetX(), 1e-6);
         assertEquals(GameConfig.BIRD_START_Y, world.getBird().getY(), 1e-6);
         assertEquals(0.0, world.getBird().getVelocityY(), 1e-6);
+        assertEquals(0, world.getScore());
+        assertEquals(5, world.getHighScore());
     }
 
     @Test

@@ -5,12 +5,14 @@ public class PipePair {
     private final double gapTop;
     private final double gapHeight;
     private final double width;
+    private boolean scored;
 
     public PipePair(double x, double gapTop, double gapHeight, double width) {
         this.x = x;
         this.gapTop = gapTop;
         this.gapHeight = gapHeight;
         this.width = width;
+        this.scored = false;
     }
 
     public void update(double dt) {
@@ -35,5 +37,13 @@ public class PipePair {
 
     public double getWidth() {
         return width;
+    }
+
+    public boolean isScored() {
+        return scored;
+    }
+
+    public void markScored() {
+        scored = true;
     }
 }

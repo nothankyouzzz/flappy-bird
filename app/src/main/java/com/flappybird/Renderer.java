@@ -13,7 +13,8 @@ public class Renderer {
         renderPipes(world, graphicsContext);
         renderBird(world.getBird(), graphicsContext);
         renderGround(world.getGroundOffsetX(), graphicsContext);
-        renderOverlay(state, graphicsContext);
+        renderHud(world, graphicsContext);
+        renderOverlay(state, world, graphicsContext);
     }
 
     private void renderBackground(GraphicsContext graphicsContext) {
@@ -107,7 +108,17 @@ public class Renderer {
         }
     }
 
-    private void renderOverlay(GameState state, GraphicsContext graphicsContext) {
+    private void renderHud(World world, GraphicsContext graphicsContext) {
+        graphicsContext.setFill(Color.WHITE);
+        graphicsContext.setTextAlign(TextAlignment.CENTER);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 32));
+        graphicsContext.fillText(Integer.toString(world.getScore()), GameConfig.WIDTH / 2.0, 48.0);
+        graphicsContext.setTextAlign(TextAlignment.LEFT);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.NORMAL, 14));
+        graphicsContext.fillText("High: " + world.getHighScore(), 12.0, 20.0);
+    }
+
+    private void renderOverlay(GameState state, World world, GraphicsContext graphicsContext) {
         if (state != GameState.GAME_OVER) {
             return;
         }
@@ -117,11 +128,23 @@ public class Renderer {
         graphicsContext.setTextAlign(TextAlignment.CENTER);
         graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 36));
         graphicsContext.fillText("GAME OVER", GameConfig.WIDTH / 2.0, GameConfig.HEIGHT / 2.0 - 10.0);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 22));
+        graphicsContext.fillText(
+            "Score: " + world.getScore(),
+            GameConfig.WIDTH / 2.0,
+            GameConfig.HEIGHT / 2.0 + 22.0
+        );
+        graphicsContext.setFont(Font.font("Arial", FontWeight.NORMAL, 18));
+        graphicsContext.fillText(
+            "High Score: " + world.getHighScore(),
+            GameConfig.WIDTH / 2.0,
+            GameConfig.HEIGHT / 2.0 + 48.0
+        );
         graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 18));
         graphicsContext.fillText(
             "Press R or Click to Restart",
             GameConfig.WIDTH / 2.0,
-            GameConfig.HEIGHT / 2.0 + 22.0
+            GameConfig.HEIGHT / 2.0 + 78.0
         );
     }
 }
