@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 - `app/src/main/java/com/flappybird/`: JavaFX game code (engine, view, renderer, config).
 - `app/src/test/java/com/flappybird/`: JUnit 5 tests (e.g., `AppTest`).
-- `docs/`: design notes and architecture background (`docs/HLD.md`).
+- `docs/`: design notes and architecture background (`docs/HLD.md`) plus the HLD-to-code roadmap (`docs/ROADMAP.md`).
 - `gradle/`, `gradlew`, `gradlew.bat`: Gradle wrapper and build tooling.
 
 ## Build, Test, and Development Commands
@@ -35,3 +35,4 @@ Java toolchains are configured for Java 17; rely on the Gradle wrapper so CI and
 - The UI layer (JavaFX) delegates input and rendering to `GameView`/`Renderer`.
 - Game logic lives in `GameEngine` and `World`; keep UI and core logic separated.
 - See `docs/HLD.md` for the intended module boundaries and update flow.
+- Updated roadmap doc: `docs/ROADMAP.md` (keep it in sync when modules change).
