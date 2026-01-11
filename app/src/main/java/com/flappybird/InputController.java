@@ -13,6 +13,17 @@ public class InputController {
     }
 
     public void handleKeyPressed(KeyEvent event) {
+        if (engine.getState() == GameState.MENU) {
+            engine.enqueueCommand(Command.START);
+            if (mapKey(event.getCode()) == Command.JUMP) {
+                engine.enqueueCommand(Command.JUMP);
+            }
+            return;
+        }
+        if (engine.getState() == GameState.PAUSED && event.getCode() == KeyCode.SPACE) {
+            engine.enqueueCommand(Command.PAUSE);
+            return;
+        }
         Command command = mapKey(event.getCode());
         if (command != null) {
             engine.enqueueCommand(command);
@@ -21,6 +32,9 @@ public class InputController {
 
     public void handleMousePressed(MouseEvent event) {
         if (event.getButton() == MouseButton.PRIMARY) {
+            if (engine.getState() == GameState.MENU) {
+                engine.enqueueCommand(Command.START);
+            }
             engine.enqueueCommand(Command.JUMP);
         }
     }
@@ -28,6 +42,9 @@ public class InputController {
     private Command mapKey(KeyCode code) {
         if (code == KeyCode.SPACE || code == KeyCode.UP || code == KeyCode.W) {
             return Command.JUMP;
+        }
+        if (code == KeyCode.ESCAPE) {
+            return Command.PAUSE;
         }
         if (code == KeyCode.R) {
             return Command.RESTART;

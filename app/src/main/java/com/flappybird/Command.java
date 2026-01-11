@@ -2,5 +2,7 @@ package com.flappybird;
 
 public enum Command {
     JUMP,
-    RESTART
+    RESTART,
+    START,
+    PAUSE
 }

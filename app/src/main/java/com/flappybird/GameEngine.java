@@ -24,7 +24,7 @@ public class GameEngine {
         this.collisionSystem = new CollisionSystem();
         this.scoreSystem = new ScoreSystem();
         this.scoreRepository = scoreRepository == null ? new ScoreRepository() : scoreRepository;
-        this.state = GameState.RUNNING;
+        this.state = GameState.MENU;
         this.savedHighScore = this.scoreRepository.load();
         this.world.setHighScore(savedHighScore);
     }
@@ -67,11 +67,35 @@ public class GameEngine {
         boolean restarted = false;
         while (!commandQueue.isEmpty()) {
             Command command = commandQueue.poll();
-            if (command == Command.RESTART || (command == Command.JUMP && state == GameState.GAME_OVER)) {
+            if (command == Command.START) {
+                if (state == GameState.MENU) {
+                    state = GameState.RUNNING;
+                }
+                continue;
+            }
+            if (command == Command.PAUSE) {
+                if (state == GameState.RUNNING) {
+                    state = GameState.PAUSED;
+                } else if (state == GameState.PAUSED) {
+                    state = GameState.RUNNING;
+                }
+                continue;
+            }
+            if (command == Command.RESTART) {
                 restartGame();
                 restarted = true;
-            } else if (command == Command.JUMP && state == GameState.RUNNING) {
-                world.getBird().jump();
+                continue;
+            }
+            if (command == Command.JUMP) {
+                if (state == GameState.GAME_OVER) {
+                    restartGame();
+                    restarted = true;
+                } else if (state == GameState.MENU) {
+                    state = GameState.RUNNING;
+                    world.getBird().jump();
+                } else if (state == GameState.RUNNING) {
+                    world.getBird().jump();
+                }
             }
         }
         return restarted;

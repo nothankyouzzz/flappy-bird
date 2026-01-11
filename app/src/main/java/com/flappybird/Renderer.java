@@ -119,6 +119,14 @@ public class Renderer {
     }
 
     private void renderOverlay(GameState state, World world, GraphicsContext graphicsContext) {
+        if (state == GameState.MENU) {
+            renderMenuOverlay(graphicsContext);
+            return;
+        }
+        if (state == GameState.PAUSED) {
+            renderPauseOverlay(graphicsContext);
+            return;
+        }
         if (state != GameState.GAME_OVER) {
             return;
         }
@@ -145,6 +153,40 @@ public class Renderer {
             "Press R or Click to Restart",
             GameConfig.WIDTH / 2.0,
             GameConfig.HEIGHT / 2.0 + 78.0
+        );
+    }
+
+    private void renderMenuOverlay(GraphicsContext graphicsContext) {
+        graphicsContext.setFill(Color.rgb(0, 0, 0, 0.35));
+        graphicsContext.fillRect(0, 0, GameConfig.WIDTH, GameConfig.HEIGHT);
+        graphicsContext.setFill(Color.WHITE);
+        graphicsContext.setTextAlign(TextAlignment.CENTER);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+        graphicsContext.fillText(
+            "FLAPPY BIRD",
+            GameConfig.WIDTH / 2.0,
+            GameConfig.HEIGHT / 2.0 - 24.0
+        );
+        graphicsContext.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
+        graphicsContext.fillText(
+            "Press any key to start",
+            GameConfig.WIDTH / 2.0,
+            GameConfig.HEIGHT / 2.0 + 12.0
+        );
+    }
+
+    private void renderPauseOverlay(GraphicsContext graphicsContext) {
+        graphicsContext.setFill(Color.rgb(0, 0, 0, 0.35));
+        graphicsContext.fillRect(0, 0, GameConfig.WIDTH, GameConfig.HEIGHT);
+        graphicsContext.setFill(Color.WHITE);
+        graphicsContext.setTextAlign(TextAlignment.CENTER);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.BOLD, 36));
+        graphicsContext.fillText("PAUSED", GameConfig.WIDTH / 2.0, GameConfig.HEIGHT / 2.0 - 8.0);
+        graphicsContext.setFont(Font.font("Arial", FontWeight.NORMAL, 18));
+        graphicsContext.fillText(
+            "Press Esc or Space to resume",
+            GameConfig.WIDTH / 2.0,
+            GameConfig.HEIGHT / 2.0 + 24.0
         );
     }
 }
