@@ -1,4 +1,8 @@
-package com.flappybird;
+package com.flappybird.core;
+
+import com.flappybird.model.Bird;
+import com.flappybird.model.GameConfig;
+import com.flappybird.model.PipePair;
 
 public class CollisionSystem {
     public boolean checkCollision(World world) {

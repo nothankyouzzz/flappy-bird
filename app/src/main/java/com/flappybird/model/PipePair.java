@@ -1,4 +1,6 @@
-package com.flappybird;
+package com.flappybird.model;
+
+import com.flappybird.model.GameConfig;
 
 public class PipePair {
     private double x;

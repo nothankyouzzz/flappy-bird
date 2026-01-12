@@ -1,4 +1,4 @@
-package com.flappybird;
+package com.flappybird.model;
 
 public final class GameConfig {
     public static final int WIDTH = 480;

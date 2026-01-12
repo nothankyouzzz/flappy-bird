@@ -1,9 +1,14 @@
-package com.flappybird;
+package com.flappybird.app;
 
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import com.flappybird.core.GameEngine;
+import com.flappybird.core.World;
+import com.flappybird.input.InputController;
+import com.flappybird.model.GameConfig;
+import com.flappybird.render.Renderer;
 
 public class App extends Application {
     @Override
@@ -20,6 +25,10 @@ public class App extends Application {
         stage.setTitle(GameConfig.TITLE);
         stage.setScene(scene);
         stage.setResizable(false);
+        stage.setOnCloseRequest(event -> {
+            gameView.stopLoop();
+            engine.shutdown();
+        });
         stage.show();
         gameView.requestFocus();
         gameView.start();

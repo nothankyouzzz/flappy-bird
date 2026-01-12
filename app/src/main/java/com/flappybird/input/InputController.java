@@ -1,9 +1,11 @@
-package com.flappybird;
+package com.flappybird.input;
 
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import com.flappybird.core.GameEngine;
+import com.flappybird.core.GameState;
 
 public class InputController {
     private final GameEngine engine;

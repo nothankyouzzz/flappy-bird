@@ -1,6 +1,8 @@
-package com.flappybird;
+package com.flappybird.model;
 
 import org.junit.jupiter.api.Test;
+import com.flappybird.model.GameConfig;
+import com.flappybird.model.PipePair;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

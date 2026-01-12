@@ -1,4 +1,4 @@
-package com.flappybird;
+package com.flappybird.core;
 
 public enum GameState {
     MENU,

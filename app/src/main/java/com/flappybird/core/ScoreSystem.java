@@ -1,4 +1,7 @@
-package com.flappybird;
+package com.flappybird.core;
+
+import com.flappybird.model.Bird;
+import com.flappybird.model.PipePair;
 
 public class ScoreSystem {
     public void update(World world) {

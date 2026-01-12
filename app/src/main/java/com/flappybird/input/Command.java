@@ -1,4 +1,4 @@
-package com.flappybird;
+package com.flappybird.input;
 
 public enum Command {
     JUMP,

@@ -1,6 +1,11 @@
-package com.flappybird;
+package com.flappybird.core;
 
 import org.junit.jupiter.api.Test;
+import com.flappybird.core.CollisionSystem;
+import com.flappybird.core.World;
+import com.flappybird.model.Bird;
+import com.flappybird.model.GameConfig;
+import com.flappybird.model.PipePair;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

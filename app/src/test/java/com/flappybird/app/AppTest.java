@@ -1,6 +1,7 @@
-package com.flappybird;
+package com.flappybird.app;
 
 import org.junit.jupiter.api.Test;
+import com.flappybird.model.GameConfig;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {

@@ -1,4 +1,4 @@
-package com.flappybird;
+package com.flappybird.data;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

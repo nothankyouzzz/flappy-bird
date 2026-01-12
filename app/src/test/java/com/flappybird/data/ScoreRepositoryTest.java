@@ -1,4 +1,4 @@
-package com.flappybird;
+package com.flappybird.data;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -6,6 +6,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import com.flappybird.data.ScoreRepository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

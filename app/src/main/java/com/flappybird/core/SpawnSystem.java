@@ -1,6 +1,8 @@
-package com.flappybird;
+package com.flappybird.core;
 
 import java.util.Random;
+import com.flappybird.model.GameConfig;
+import com.flappybird.model.PipePair;
 
 public class SpawnSystem {
     private final Random random;

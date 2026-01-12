@@ -1,8 +1,13 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `app/src/main/java/com/flappybird/`: JavaFX game code (engine, view, renderer, config).
-- `app/src/test/java/com/flappybird/`: JUnit 5 tests (e.g., `AppTest`).
+- `app/src/main/java/com/flappybird/app/`: JavaFX app/bootstrap surface (`App`, `GameView`).
+- `app/src/main/java/com/flappybird/core/`: Game loop and systems (`GameEngine`, `World`, collision/score/spawn/state).
+- `app/src/main/java/com/flappybird/model/`: Entities and shared config (`Bird`, `PipePair`, `GameConfig`).
+- `app/src/main/java/com/flappybird/input/`: Input wiring (`Command`, `InputController`).
+- `app/src/main/java/com/flappybird/data/`: Persistence (`ScoreRepository`).
+- `app/src/main/java/com/flappybird/render/`: Rendering facade and layers (`Renderer`, background/ground/bird/pipe/overlay renderers).
+- `app/src/test/java/com/flappybird/`: JUnit 5 tests mirrored to packages (e.g., `app/AppTest`, `core/GameEngineTest`).
 - `docs/`: design notes and architecture background (`docs/HLD.md`) plus the HLD-to-code roadmap (`docs/ROADMAP.md`).
 - `gradle/`, `gradlew`, `gradlew.bat`: Gradle wrapper and build tooling.
 

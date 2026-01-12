@@ -1,7 +1,10 @@
-package com.flappybird;
+package com.flappybird.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.flappybird.model.Bird;
+import com.flappybird.model.GameConfig;
+import com.flappybird.model.PipePair;
 
 public class World {
     private final Bird bird;
