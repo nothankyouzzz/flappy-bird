@@ -13,6 +13,9 @@ plugins {
 }
 
 import org.gradle.api.tasks.JavaExec
+import org.gradle.internal.os.OperatingSystem
+import org.gradle.jvm.toolchain.JavaLauncher
+import java.io.File
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -32,14 +35,18 @@ java {
     }
 }
 
+val appName = "FlappyBird"
+val appMainClass = "com.flappybird.app.App"
+val javafxModules = listOf("javafx.controls", "javafx.graphics")
+
 javafx {
     version = "17"
-    modules("javafx.controls", "javafx.graphics")
+    modules(*javafxModules.toTypedArray())
 }
 
 application {
     // Define the main class for the application.
-    mainClass = "com.flappybird.App"
+    mainClass = appMainClass
 }
 
 tasks.named<Test>("test") {
@@ -49,4 +56,77 @@ tasks.named<Test>("test") {
 
 tasks.named<JavaExec>("run") {
     notCompatibleWithConfigurationCache("OpenJFX run task uses project extensions at execution time.")
+}
+
+val jarTask = tasks.named<Jar>("jar")
+val javaLauncher = javaToolchains.launcherFor {
+    languageVersion = JavaLanguageVersion.of(17)
+}
+
+fun jpackageBinary(launcher: JavaLauncher, os: OperatingSystem): File {
+    val binaryName = if (os.isWindows) "jpackage.exe" else "jpackage"
+    return launcher.metadata.installationPath.file("bin/$binaryName").asFile
+}
+
+fun runtimeModulePath(): String =
+    configurations.runtimeClasspath.get().files
+        .filter { it.isFile }
+        .joinToString(File.pathSeparator) { it.absolutePath }
+
+tasks.register<Exec>("packageWindows") {
+    group = "distribution"
+    description = "Create a self-contained Windows .exe (run on Windows)."
+    dependsOn(jarTask)
+    inputs.files(configurations.runtimeClasspath)
+    inputs.file(jarTask.flatMap { it.archiveFile })
+    doFirst {
+        val os = OperatingSystem.current()
+        if (!os.isWindows) {
+            throw GradleException("packageWindows must be run on Windows to use the correct JavaFX binaries.")
+        }
+        val launcher = javaLauncher.get()
+        val jpackage = jpackageBinary(launcher, os)
+        val jarFile = jarTask.get().archiveFile.get().asFile
+        val outputDir = layout.buildDirectory.dir("jpackage/windows").get().asFile
+        commandLine(
+            jpackage.absolutePath,
+            "--type", "exe",
+            "--dest", outputDir.absolutePath,
+            "--input", jarFile.parentFile.absolutePath,
+            "--name", appName,
+            "--main-jar", jarFile.name,
+            "--main-class", appMainClass,
+            "--module-path", runtimeModulePath(),
+            "--add-modules", javafxModules.joinToString(",")
+        )
+    }
+}
+
+tasks.register<Exec>("packageLinux") {
+    group = "distribution"
+    description = "Create a self-contained Linux app-image (run on Linux)."
+    dependsOn(jarTask)
+    inputs.files(configurations.runtimeClasspath)
+    inputs.file(jarTask.flatMap { it.archiveFile })
+    doFirst {
+        val os = OperatingSystem.current()
+        if (!os.isLinux) {
+            throw GradleException("packageLinux must be run on Linux to use the correct JavaFX binaries.")
+        }
+        val launcher = javaLauncher.get()
+        val jpackage = jpackageBinary(launcher, os)
+        val jarFile = jarTask.get().archiveFile.get().asFile
+        val outputDir = layout.buildDirectory.dir("jpackage/linux").get().asFile
+        commandLine(
+            jpackage.absolutePath,
+            "--type", "app-image",
+            "--dest", outputDir.absolutePath,
+            "--input", jarFile.parentFile.absolutePath,
+            "--name", appName,
+            "--main-jar", jarFile.name,
+            "--main-class", appMainClass,
+            "--module-path", runtimeModulePath(),
+            "--add-modules", javafxModules.joinToString(",")
+        )
+    }
 }
