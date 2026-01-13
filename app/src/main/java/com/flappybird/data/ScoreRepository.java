@@ -59,16 +59,15 @@ public class ScoreRepository {
                 }
             }
             tempFile = parent == null
-                ? Files.createTempFile("highscore", ".tmp")
-                : Files.createTempFile(parent, "highscore", ".tmp");
+                    ? Files.createTempFile("highscore", ".tmp")
+                    : Files.createTempFile(parent, "highscore", ".tmp");
             Files.writeString(tempFile, Integer.toString(sanitized), StandardCharsets.UTF_8);
             try {
                 Files.move(
-                    tempFile,
-                    filePath,
-                    StandardCopyOption.REPLACE_EXISTING,
-                    StandardCopyOption.ATOMIC_MOVE
-                );
+                        tempFile,
+                        filePath,
+                        StandardCopyOption.REPLACE_EXISTING,
+                        StandardCopyOption.ATOMIC_MOVE);
             } catch (IOException ex) {
                 Files.move(tempFile, filePath, StandardCopyOption.REPLACE_EXISTING);
             }

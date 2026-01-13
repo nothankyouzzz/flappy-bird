@@ -1,13 +1,14 @@
 package com.flappybird.render;
 
+import com.flappybird.core.World;
+import com.flappybird.model.GameConfig;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
-import com.flappybird.core.World;
-import com.flappybird.model.GameConfig;
 
 class BackgroundRenderer {
     private static final double MOUNTAIN_TILE_WIDTH = 180.0;
@@ -20,28 +21,26 @@ class BackgroundRenderer {
     private static final Color TREE_LEAF = Color.web("#5dbf68");
     private static final Color TREE_SHADOW = Color.rgb(0, 0, 0, 0.06);
     private static final LinearGradient SKY_GRADIENT = new LinearGradient(
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        true,
-        CycleMethod.NO_CYCLE,
-        new Stop(0.0, Color.web("#6cb7ff")),
-        new Stop(0.45, Color.web("#a7ddff")),
-        new Stop(1.0, Color.web("#e6f7ff"))
-    );
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            true,
+            CycleMethod.NO_CYCLE,
+            new Stop(0.0, Color.web("#6cb7ff")),
+            new Stop(0.45, Color.web("#a7ddff")),
+            new Stop(1.0, Color.web("#e6f7ff")));
     private static final RadialGradient SUN_GRADIENT = new RadialGradient(
-        0.0,
-        0.0,
-        80.0,
-        96.0,
-        140.0,
-        false,
-        CycleMethod.NO_CYCLE,
-        new Stop(0.0, Color.web("#fff9c4")),
-        new Stop(0.6, Color.web("#ffd36e")),
-        new Stop(1.0, Color.rgb(255, 211, 110, 0.0))
-    );
+            0.0,
+            0.0,
+            80.0,
+            96.0,
+            140.0,
+            false,
+            CycleMethod.NO_CYCLE,
+            new Stop(0.0, Color.web("#fff9c4")),
+            new Stop(0.6, Color.web("#ffd36e")),
+            new Stop(1.0, Color.rgb(255, 211, 110, 0.0)));
 
     private final ParallaxTracker parallaxTracker = new ParallaxTracker(GameConfig.BACKGROUND_TILE_WIDTH);
 
@@ -74,14 +73,13 @@ class BackgroundRenderer {
         while (x < GameConfig.WIDTH + MOUNTAIN_TILE_WIDTH) {
             double height = 90.0 + 16.0 * Math.floorMod(tileIndex, 3);
             drawMountain(
-                graphicsContext,
-                x,
-                baseY,
-                MOUNTAIN_TILE_WIDTH + 24.0,
-                height,
-                MOUNTAIN_BASE,
-                MOUNTAIN_HIGHLIGHT
-            );
+                    graphicsContext,
+                    x,
+                    baseY,
+                    MOUNTAIN_TILE_WIDTH + 24.0,
+                    height,
+                    MOUNTAIN_BASE,
+                    MOUNTAIN_HIGHLIGHT);
             x += MOUNTAIN_TILE_WIDTH;
             tileIndex++;
         }
@@ -118,14 +116,13 @@ class BackgroundRenderer {
     }
 
     private void drawMountain(
-        GraphicsContext graphicsContext,
-        double x,
-        double baseY,
-        double width,
-        double height,
-        Color baseColor,
-        Color highlightColor
-    ) {
+            GraphicsContext graphicsContext,
+            double x,
+            double baseY,
+            double width,
+            double height,
+            Color baseColor,
+            Color highlightColor) {
         double[] xPoints = { x, x + width * 0.5, x + width };
         double[] yPoints = { baseY, baseY - height, baseY };
         graphicsContext.setFill(baseColor);

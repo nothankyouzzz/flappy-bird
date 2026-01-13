@@ -1,6 +1,7 @@
 package com.flappybird.core;
 
 import java.util.Random;
+
 import com.flappybird.model.GameConfig;
 import com.flappybird.model.PipePair;
 

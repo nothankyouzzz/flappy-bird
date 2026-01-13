@@ -1,23 +1,23 @@
 package com.flappybird.render;
 
+import com.flappybird.model.Bird;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
-import com.flappybird.model.Bird;
 
 class BirdRenderer {
     private static final LinearGradient BODY_GRADIENT = new LinearGradient(
-        0.0,
-        0.0,
-        1.0,
-        0.0,
-        true,
-        CycleMethod.NO_CYCLE,
-        new Stop(0.0, Color.web("#ffd15c")),
-        new Stop(0.6, Color.web("#ffb347"))
-    );
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            true,
+            CycleMethod.NO_CYCLE,
+            new Stop(0.0, Color.web("#ffd15c")),
+            new Stop(0.6, Color.web("#ffb347")));
     private static final Color BODY_STROKE = Color.web("#d18522");
     private static final Color BELLY_FILL = Color.web("#ffe28c");
     private static final Color BEAK_COLOR = Color.web("#f9971a");
@@ -40,7 +40,8 @@ class BirdRenderer {
         graphicsContext.strokeOval(-bird.getWidth() / 2.0, -bird.getHeight() / 2.0, bird.getWidth(), bird.getHeight());
 
         graphicsContext.setFill(BELLY_FILL);
-        graphicsContext.fillOval(-bird.getWidth() * 0.05, -bird.getHeight() * 0.2, bird.getWidth() * 0.52, bird.getHeight() * 0.6);
+        graphicsContext.fillOval(-bird.getWidth() * 0.05, -bird.getHeight() * 0.2, bird.getWidth() * 0.52,
+                bird.getHeight() * 0.6);
 
         graphicsContext.setFill(BEAK_COLOR);
         double[] beakX = { bird.getWidth() / 2.0, bird.getWidth() / 2.0 + 10.0, bird.getWidth() / 2.0 };

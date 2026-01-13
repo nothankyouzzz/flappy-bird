@@ -1,38 +1,37 @@
 package com.flappybird.render;
 
+import com.flappybird.core.World;
+import com.flappybird.model.GameConfig;
+import com.flappybird.model.PipePair;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
-import com.flappybird.core.World;
-import com.flappybird.model.GameConfig;
-import com.flappybird.model.PipePair;
 
 class PipeRenderer {
     private static final Color PIPE_STROKE = Color.web("#2f914b");
     private static final Color PIPE_HIGHLIGHT = Color.rgb(255, 255, 255, 0.18);
     private static final Color PIPE_SHADOW = Color.rgb(0, 0, 0, 0.08);
     private static final LinearGradient PIPE_BODY_GRADIENT = new LinearGradient(
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        true,
-        CycleMethod.NO_CYCLE,
-        new Stop(0.0, Color.web("#8bf08a")),
-        new Stop(1.0, Color.web("#3fb75d"))
-    );
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            true,
+            CycleMethod.NO_CYCLE,
+            new Stop(0.0, Color.web("#8bf08a")),
+            new Stop(1.0, Color.web("#3fb75d")));
     private static final LinearGradient PIPE_CAP_GRADIENT = new LinearGradient(
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        true,
-        CycleMethod.NO_CYCLE,
-        new Stop(0.0, Color.web("#c4ffb2")),
-        new Stop(1.0, Color.web("#69d37b"))
-    );
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            true,
+            CycleMethod.NO_CYCLE,
+            new Stop(0.0, Color.web("#c4ffb2")),
+            new Stop(1.0, Color.web("#69d37b")));
 
     void renderPipes(World world, GraphicsContext graphicsContext) {
         double groundY = GameConfig.HEIGHT - GameConfig.GROUND_HEIGHT;
@@ -50,13 +49,12 @@ class PipeRenderer {
     }
 
     private void drawPipeSegment(
-        GraphicsContext graphicsContext,
-        double x,
-        double y,
-        double width,
-        double height,
-        boolean capAtBottom
-    ) {
+            GraphicsContext graphicsContext,
+            double x,
+            double y,
+            double width,
+            double height,
+            boolean capAtBottom) {
         if (height <= 0.0) {
             return;
         }

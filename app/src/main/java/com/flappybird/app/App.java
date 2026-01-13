@@ -1,14 +1,15 @@
 package com.flappybird.app;
 
-import javafx.application.Application;
-import javafx.scene.Group;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 import com.flappybird.core.GameEngine;
 import com.flappybird.core.World;
 import com.flappybird.input.InputController;
 import com.flappybird.model.GameConfig;
 import com.flappybird.render.Renderer;
+
+import javafx.application.Application;
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 public class App extends Application {
     @Override

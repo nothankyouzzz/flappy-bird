@@ -1,14 +1,13 @@
 package com.flappybird.core;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Random;
-import com.flappybird.core.SpawnSystem;
-import com.flappybird.core.World;
+
+import org.junit.jupiter.api.Test;
+
 import com.flappybird.model.GameConfig;
 import com.flappybird.model.PipePair;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class SpawnSystemTest {
     @Test

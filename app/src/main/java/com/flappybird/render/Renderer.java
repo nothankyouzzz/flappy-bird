@@ -1,8 +1,9 @@
 package com.flappybird.render;
 
-import javafx.scene.canvas.GraphicsContext;
 import com.flappybird.core.GameState;
 import com.flappybird.core.World;
+
+import javafx.scene.canvas.GraphicsContext;
 
 public class Renderer {
     private final BackgroundRenderer backgroundRenderer;

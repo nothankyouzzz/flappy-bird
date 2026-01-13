@@ -1,14 +1,15 @@
 package com.flappybird.app;
 
+import com.flappybird.core.GameEngine;
+import com.flappybird.input.InputController;
+import com.flappybird.model.GameConfig;
+import com.flappybird.render.Renderer;
+
 import javafx.animation.AnimationTimer;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import com.flappybird.core.GameEngine;
-import com.flappybird.model.GameConfig;
-import com.flappybird.render.Renderer;
-import com.flappybird.input.InputController;
 
 public class GameView extends Canvas {
     private static final double FIXED_STEP_SECONDS = Math.min(GameConfig.MAX_DT, 1.0 / 60.0);

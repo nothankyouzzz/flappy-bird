@@ -1,7 +1,5 @@
 package com.flappybird.model;
 
-import com.flappybird.model.GameConfig;
-
 public class Bird {
     private final double width;
     private final double height;

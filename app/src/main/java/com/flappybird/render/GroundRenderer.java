@@ -1,11 +1,12 @@
 package com.flappybird.render;
 
+import com.flappybird.model.GameConfig;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
-import com.flappybird.model.GameConfig;
 
 class GroundRenderer {
     private static final Color GRASS_TOP = Color.web("#78c96c");
@@ -16,16 +17,15 @@ class GroundRenderer {
     private static final Color PEBBLE_SHADOW = Color.rgb(0, 0, 0, 0.08);
     private static final double PEBBLE_SPACING = 36.0;
     private static final LinearGradient SOIL_GRADIENT = new LinearGradient(
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        true,
-        CycleMethod.NO_CYCLE,
-        new Stop(0.0, Color.web("#d6b47a")),
-        new Stop(0.45, Color.web("#c59563")),
-        new Stop(1.0, Color.web("#a8703f"))
-    );
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            true,
+            CycleMethod.NO_CYCLE,
+            new Stop(0.0, Color.web("#d6b47a")),
+            new Stop(0.45, Color.web("#c59563")),
+            new Stop(1.0, Color.web("#a8703f")));
 
     private final ParallaxTracker groundTracker = new ParallaxTracker(GameConfig.GROUND_TILE_WIDTH);
 
@@ -40,26 +40,24 @@ class GroundRenderer {
         graphicsContext.fillRect(0, groundY + 2.0, GameConfig.WIDTH, 10.0);
 
         drawScrollingStrips(
-            graphicsContext,
-            phase,
-            groundY + 12.0,
-            GameConfig.GROUND_HEIGHT - 12.0,
-            GameConfig.GROUND_TILE_WIDTH,
-            STRIPES_A,
-            STRIPES_B
-        );
+                graphicsContext,
+                phase,
+                groundY + 12.0,
+                GameConfig.GROUND_HEIGHT - 12.0,
+                GameConfig.GROUND_TILE_WIDTH,
+                STRIPES_A,
+                STRIPES_B);
         drawPebbles(graphicsContext, phase, groundY);
     }
 
     private void drawScrollingStrips(
-        GraphicsContext graphicsContext,
-        double phase,
-        double y,
-        double height,
-        double tileWidth,
-        Color colorA,
-        Color colorB
-    ) {
+            GraphicsContext graphicsContext,
+            double phase,
+            double y,
+            double height,
+            double tileWidth,
+            Color colorA,
+            Color colorB) {
         double parallaxOffset = ParallaxTracker.wrap(phase, tileWidth);
         double x = -parallaxOffset - tileWidth;
         long tileIndex = (long) Math.floor(phase / tileWidth) - 1;

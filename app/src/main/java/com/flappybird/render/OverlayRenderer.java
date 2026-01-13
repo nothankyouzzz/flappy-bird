@@ -1,13 +1,14 @@
 package com.flappybird.render;
 
+import com.flappybird.core.GameState;
+import com.flappybird.core.World;
+import com.flappybird.model.GameConfig;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
-import com.flappybird.core.GameState;
-import com.flappybird.core.World;
-import com.flappybird.model.GameConfig;
 
 class OverlayRenderer {
     private static final Font SCORE_FONT = Font.font("Verdana", FontWeight.BOLD, 34);
@@ -77,16 +78,14 @@ class OverlayRenderer {
         graphicsContext.fillText("Score: " + world.getScore(), GameConfig.WIDTH / 2.0, GameConfig.HEIGHT / 2.0 + 22.0);
         graphicsContext.setFont(GAME_OVER_SUB_FONT);
         graphicsContext.fillText(
-            "High Score: " + world.getHighScore(),
-            GameConfig.WIDTH / 2.0,
-            GameConfig.HEIGHT / 2.0 + 48.0
-        );
+                "High Score: " + world.getHighScore(),
+                GameConfig.WIDTH / 2.0,
+                GameConfig.HEIGHT / 2.0 + 48.0);
         graphicsContext.setFont(GAME_OVER_HINT_FONT);
         graphicsContext.fillText(
-            "Press R or Click to Restart",
-            GameConfig.WIDTH / 2.0,
-            GameConfig.HEIGHT / 2.0 + 78.0
-        );
+                "Press R or Click to Restart",
+                GameConfig.WIDTH / 2.0,
+                GameConfig.HEIGHT / 2.0 + 78.0);
     }
 
     private void renderMenuOverlay(GraphicsContext graphicsContext) {
@@ -112,6 +111,7 @@ class OverlayRenderer {
         graphicsContext.setFill(Color.WHITE);
         graphicsContext.fillText("PAUSED", GameConfig.WIDTH / 2.0, GameConfig.HEIGHT / 2.0 - 8.0);
         graphicsContext.setFont(PAUSE_SUBTITLE_FONT);
-        graphicsContext.fillText("Press Esc or Space to resume", GameConfig.WIDTH / 2.0, GameConfig.HEIGHT / 2.0 + 24.0);
+        graphicsContext.fillText("Press Esc or Space to resume", GameConfig.WIDTH / 2.0,
+                GameConfig.HEIGHT / 2.0 + 24.0);
     }
 }

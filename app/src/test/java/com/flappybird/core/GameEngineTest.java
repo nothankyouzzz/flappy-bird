@@ -1,17 +1,15 @@
 package com.flappybird.core;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
 import org.junit.jupiter.api.Test;
-import com.flappybird.core.GameEngine;
-import com.flappybird.core.GameState;
-import com.flappybird.core.World;
+
 import com.flappybird.data.ScoreRepository;
 import com.flappybird.input.Command;
 import com.flappybird.model.Bird;
 import com.flappybird.model.GameConfig;
 import com.flappybird.model.PipePair;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
 
 class GameEngineTest {
     @Test
