@@ -1,43 +1,36 @@
 # Flappy Bird (JavaFX)
 
-Small Flappy Bird clone built with JavaFX. AnimationTimer drives the game loop; rendering uses a Canvas/GraphicsContext surface, while core logic stays headless-friendly and testable.
+Flappy Bird clone for my Java class final lab. Runs on JavaFX with an AnimationTimer loop, Canvas rendering, and a headless-friendly core that stays easy to test.
 
-## Requirements
-- JDK 17+ (Java toolchains configured via Gradle)
-- Gradle wrapper bundled (`./gradlew`); no global Gradle needed
-- JavaFX is resolved by Gradle dependencies
+## Highlights
+- JavaFX front-end with Canvas/GraphicsContext rendering
+- Fixed-step friendly game loop (AnimationTimer) with state machine (MENU/RUNNING/PAUSED/GAME_OVER)
+- Clean separation: render/input shells over core systems and models
+- Persistence for high score, JUnit 5 coverage for core logic
 
-## Quick start
-- Run the game: `./gradlew run`
-- Run tests: `./gradlew test`
-- Build all: `./gradlew build`
-- Clean build outputs: `./gradlew clean`
+## Play / Build
+```bash
+# Launch the game (GUI required)
+./gradlew run
+
+# Run tests
+./gradlew test
+
+# Full build
+./gradlew build
+```
+- Requirements: JDK 17+ (toolchains via Gradle), JavaFX pulled by Gradle. No global Gradle needed (wrapper included).
 
 ## Controls
 - Space / Up / W: jump
 - Left click: start + jump
 - Esc: pause/resume
-- R: restart from the menu or after game over
-
-## Project structure
-- app/src/main/java/com/flappybird/app/: JavaFX entry (App, GameView)
-- app/src/main/java/com/flappybird/render/: Renderer facade and layers (background, ground, pipes, bird, overlay)
-- app/src/main/java/com/flappybird/input/: Input wiring (InputController, Command)
-- app/src/main/java/com/flappybird/core/: Game loop and systems (GameEngine, World, Spawn/Collision/Score systems, GameState)
-- app/src/main/java/com/flappybird/model/: Entities/config (Bird, PipePair, GameConfig)
-- app/src/main/java/com/flappybird/data/: Persistence (ScoreRepository)
-- app/src/test/java/com/flappybird/: JUnit 5 tests mirroring main packages
-- docs/: High-level design and roadmap (docs/HLD.md, docs/ROADMAP.md)
+- R: restart from menu or game over
 
 ## Documentation
 - `docs/HLD.md`: high-level design canvas—states, loop order, and module boundaries.
 - `docs/ROADMAP.md`: HLD-to-code map showing where each module lives and notable deltas.
 - Start with HLD to understand the intended architecture, then use ROADMAP to jump to implementations and tests.
-
-## Game flow
-- JavaFX AnimationTimer ticks call `GameEngine.update(dt)` then `Renderer.render(...)`.
-- Update order: consume queued commands -> bird physics -> scrolling and spawn/move pipes -> collision -> score/high score save on game over -> remove offscreen pipes.
-- States: MENU -> RUNNING -> PAUSED -> GAME_OVER. Press R to restart; Esc toggles pause; mouse click or first jump starts the run.
 
 ## Contributing
 - Use the Gradle wrapper for builds; toolchains keep JDK versions consistent.
